@@ -11,7 +11,7 @@ describe('Sobre mí', () => {
     renderI18n(<About />)
     expect(screen.getByRole('img', { name: /lorena marcos/i })).toHaveAttribute('src', '/img/lorena.webp')
     expect(screen.getByText(/BSc Applied Data Science/)).toBeInTheDocument()
-    expect(screen.getByText(/February 2027/)).toBeInTheDocument()
+    expect(screen.getByText(/anywhere in Spain or remote/)).toBeInTheDocument()
   })
 })
 

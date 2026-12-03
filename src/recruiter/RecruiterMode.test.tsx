@@ -14,7 +14,7 @@ describe('RecruiterMode', () => {
   it('dice quién es Lorena y qué busca', () => {
     renderI18n(<RecruiterMode stops={STOPS} />)
     expect(screen.getByRole('heading', { level: 1, name: 'Lorena Marcos' })).toBeInTheDocument()
-    expect(screen.getByText(/role from February 2027/)).toBeInTheDocument()
+    expect(screen.getByText(/role, anywhere in Spain or remote/)).toBeInTheDocument()
   })
 
   it('el CV, el email y LinkedIn están en la cabecera, antes de los proyectos', () => {
@@ -39,8 +39,9 @@ describe('RecruiterMode', () => {
     expect(within(pobreza).getByRole('link', { name: /full report/i })).toBeInTheDocument()
   })
 
-  it('ESCUDO MADRID aparece como tarjeta con demo y código, sin parada en la calle', () => {
+  it('ESCUDO MADRID aparece como primera tarjeta con demo y código, sin parada en la calle', () => {
     renderI18n(<RecruiterMode stops={STOPS} />)
+    expect(within(screen.getAllByRole('article')[0]).getByText('ESCUDO MADRID')).toBeInTheDocument()
     const card = screen.getAllByRole('article').find((c) => within(c).queryByText('ESCUDO MADRID'))!
     expect(within(card).getByRole('link', { name: /live demo/i })).toHaveAttribute('href', 'https://lorenadata-escudo-madrid.hf.space')
     expect(within(card).getByRole('link', { name: /code/i })).toHaveAttribute('href', 'https://github.com/Lorenadata/escudo-madrid-incendios')
